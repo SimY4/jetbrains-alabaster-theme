@@ -10,7 +10,7 @@
 {% set punctuation = light ? "A0A0A0" : "73808C" %}
 {% set search = light ? "FFBC5D" : "00BFFF" %}
 {% set selection = light ? "B4D8FD" : "293334" %}
-{% set text = light ? "000000" : "CECECE" %}
+{% set text = variant == "mono-dark" ? "999999" : (light ? "000000" : "CECECE") %}
 {# ----- #}
 <scheme name="Alabaster{{ name_suffix }}" version="142" parent_scheme="{{ light ? "Default" : "Darcula" }}">
   <metaInfo>
@@ -44,6 +44,9 @@
     <option name="ABSTRACT_METHOD_ATTRIBUTES">
       <value />
     </option>
+    <option name="ANNOTATION_ATTRIBUTE_NAME_ATTRIBUTES">
+      <value />
+    </option>
     <option name="ANNOTATION_NAME_ATTRIBUTES" baseAttributes="DEFAULT_METADATA" />
     <option name="APACHE_CONFIG.IDENTIFIER">
       <value />
@@ -75,6 +78,7 @@
       <value />
     </option>
     <option name="BASH.FUNCTION_DEF_NAME" baseAttributes="DEFAULT_FUNCTION_DECLARATION" />
+    <option name="BASH.INTERNAL_COMMAND" baseAttributes="DEFAULT_IDENTIFIER" />
     <option name="BASH.SHEBANG" baseAttributes="BASH.LINE_COMMENT"/>
     <option name="BLADE_DIRECTIVE">
       <value />
@@ -146,6 +150,7 @@
     <option name="CSS.CLASS_NAME">
       <value />
     </option>
+    <option name="CSS.COLOR" baseAttributes="DEFAULT_NUMBER" />
     <option name="CSS.FUNCTION">
       <value />
     </option>
@@ -327,7 +332,7 @@
     {% if mono and light %}
         <option name="FOREGROUND" value="999999" />
     {% elseif mono %}
-        <option name="FOREGROUND" value="FFFFFF" />
+        <option name="FOREGROUND" value="999999" />
         <option name="BACKGROUND" value="333333" />
     {% elseif bg %}
         <option name="FOREGROUND" value="6D6607" />
@@ -719,6 +724,7 @@
         <option name="FOREGROUND" value="{{ text }}" />
       </value>
     </option>
+    <option name="HTML_ATTRIBUTE_VALUE" baseAttributes="XML_ATTRIBUTE_VALUE" />
     <option name="HTML_CUSTOM_TAG_NAME" baseAttributes="HTML_TAG_NAME" />
     <option name="HTML_ENTITY_REFERENCE" baseAttributes="DEFAULT_ENTITY" />
     <option name="HTML_TAG" baseAttributes="DEFAULT_TAG" />
@@ -903,6 +909,9 @@
     <option name="KOTLIN_CONSTRUCTOR">
       <value />
     </option>
+    <option name="KOTLIN_CONTEXT_ARGUMENT">
+      <value />
+    </option>
     <option name="KOTLIN_DOUBLE_COLON">
       <value>
         <option name="FOREGROUND" value="{{ punctuation }}" />
@@ -1078,11 +1087,6 @@
     <option name="LUA_UP_VALUE">
       <value />
     </option>
-    <option name="List/map to object conversion">
-      <value>
-        <option name="FOREGROUND" value="{{ text }}" />
-      </value>
-    </option>
     <option name="MACRONAME">
       <value />
     </option>
@@ -1093,7 +1097,9 @@
       <value />
     </option>
     <option name="MARK_CLASS_ATTRIBUTES">
+      <value>
     {{ block("comment") }}
+      </value>
     </option>
     <option name="MARK_CLION_REGION_ATTRIBUTES">
       <value>
@@ -1106,7 +1112,12 @@
       </value>
     </option>
     <option name="MARK_RIDER_REGION_ATTRIBUTES">
+      <value>
     {{ block("comment") }}
+      </value>
+    </option>
+    <option name="MARKDOWN_BLOCK_QUOTE">
+      <value />
     </option>
     <option name="MARKDOWN_BLOCK_QUOTE_MARKER">
       <value />
@@ -1115,6 +1126,9 @@
       <value />
     </option>
     <option name="MARKDOWN_BOLD_MARKER">
+      <value />
+    </option>
+    <option name="MARKDOWN_CODE_BLOCK">
       <value />
     </option>
     <option name="MARKDOWN_CODE_FENCE">
@@ -1321,6 +1335,7 @@
     <option name="PHP_THIS_VAR">
       <value />
     </option>
+    <option name="PROPERTIES.INVALID_STRING_ESCAPE" baseAttributes="DEFAULT_INVALID_STRING_ESCAPE" />
     <option name="PROPERTIES.KEY" baseAttributes="DEFAULT_KEYWORD" />
     <option name="PROTOCOL_REFERENCE">
       <value />
@@ -1497,6 +1512,7 @@
     {{ block("string") }}
       </value>
     </option>
+    <option name="REGEXP.REDUNDANT_ESCAPE" baseAttributes="REGEXP.ESC_CHARACTER" />
     <option name="REST.BOLD">
       <value />
     </option>
@@ -1711,6 +1727,7 @@
     </option>
     <option name="Scala Type Alias" baseAttributes="TYPE_PARAMETER_NAME_ATTRIBUTES" />
     <option name="Scala Type parameter" baseAttributes="TYPE_PARAMETER_NAME_ATTRIBUTES" />
+    <option name="Standard Java Collection" baseAttributes="DEFAULT_IDENTIFIER" />
     <option name="Static method access" baseAttributes="STATIC_METHOD_ATTRIBUTES" />
     <option name="Static property reference ID">
       <value />
@@ -1798,8 +1815,13 @@
     {{ block("error") }}
       </value>
     </option>
+    <option name="XML_ATTRIBUTE_NAME" baseAttributes="DEFAULT_ATTRIBUTE" />
     <option name="XML_CUSTOM_TAG_NAME" baseAttributes="XML_TAG_NAME" />
+    <option name="XML_ENTITY_REFERENCE" baseAttributes="DEFAULT_ENTITY" />
     <option name="XML_NS_PREFIX">
+      <value />
+    </option>
+    <option name="XML_PROLOGUE">
       <value />
     </option>
     <option name="XML_TAG" baseAttributes="DEFAULT_TAG" />
