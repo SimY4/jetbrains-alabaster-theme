@@ -44,6 +44,10 @@
     <option name="ABSTRACT_METHOD_ATTRIBUTES">
       <value />
     </option>
+    <option name="ALABASTER_CONSTANT" baseAttributes="DEFAULT_CONSTANT" />
+    <option name="ALABASTER_DECLARATION" baseAttributes="DEFAULT_FUNCTION_DECLARATION" />
+    <option name="ALABASTER_METADATA" baseAttributes="DEFAULT_METADATA" />
+    <option name="ALABASTER_TOP_LEVEL_PARENTHESES" baseAttributes="DEFAULT_KEYWORD" />
     <option name="ANNOTATION_ATTRIBUTE_NAME_ATTRIBUTES">
       <value />
     </option>
