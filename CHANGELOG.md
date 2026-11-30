@@ -4,6 +4,18 @@
 
 ## [Unreleased]
 
+## [0.4.5] - 2026-11-30
+
+- feat: Mono Dark aligned with the original: dim base text, comments on dark background.
+- fix: class and region marker comments not being highlighted.
+- fix: groovy list/map to object conversion highlighting.
+- fix: parent scheme colours leaking into Scala Java collections, Kotlin context arguments, Markdown code blocks and quotes, Bash builtins, Java annotation attributes.
+- fix: dark mode HTML attribute value, XML prologue/attribute/entity, CSS colour, regexp redundant escape and properties invalid escape highlighting.
+- fix: language annotators no longer change highlighting in non-Alabaster color schemes.
+- fix: clojure definitions highlight only the defined name, not every symbol in the form.
+- fix: go true and false highlighted as constants, like nil.
+- build: generated color schemes are validated against an XSD.
+
 ## [0.4.4] - 2026-10-29
 
 - fix: debugger line and smart step into guides highlighting
@@ -270,7 +282,8 @@ Additionally, fixed Kotlin name arguments highlighting.
 
 - Initial port of Alabaster Themes by Tonsky from [Alabaster Color Scheme](https://github.com/tonsky/intellij-alabaster)
 
-[Unreleased]: https://github.com/SimY4/jetbrains-alabaster-theme/compare/v0.4.4...HEAD
+[Unreleased]: https://github.com/SimY4/jetbrains-alabaster-theme/compare/v0.4.5...HEAD
+[0.4.5]: https://github.com/SimY4/jetbrains-alabaster-theme/compare/v0.4.4...v0.4.5
 [0.4.4]: https://github.com/SimY4/jetbrains-alabaster-theme/compare/v0.4.3...v0.4.4
 [0.4.3]: https://github.com/SimY4/jetbrains-alabaster-theme/compare/v0.4.2...v0.4.3
 [0.4.2]: https://github.com/SimY4/jetbrains-alabaster-theme/compare/v0.4.1...v0.4.2
