@@ -1,6 +1,11 @@
 import io.pebbletemplates.pebble.PebbleEngine
 import io.pebbletemplates.pebble.loader.FileLoader
 import org.jetbrains.intellij.platform.gradle.TestFrameworkType
+import org.xml.sax.ErrorHandler
+import org.xml.sax.SAXParseException
+import javax.xml.XMLConstants
+import javax.xml.transform.stream.StreamSource
+import javax.xml.validation.SchemaFactory
 
 buildscript {
   repositories {
@@ -48,6 +53,7 @@ intellijPlatform {
 tasks.register("generate") {
   notCompatibleWithConfigurationCache("Pebble classes are not serializable")
   description = "Generates theme and scheme files from pebble templates"
+  finalizedBy("validateSchemes")
 
   inputs.dir("src/main/templates")
   outputs.dir("src/main/resources/themes")
@@ -83,6 +89,36 @@ tasks.register("generate") {
       val context = mapOf("variant" to variant, "name_suffix" to nameSuffix, "file_suffix" to fileSuffix, "primary_background" to background)
       file("src/main/resources/themes/alabaster$fileSuffix.xml").writer().use { schemeTemplate.evaluate(it, context) }
       file("src/main/resources/themes/alabaster$fileSuffix.theme.json").writer().use { themeTemplate.evaluate(it, context) }
+    }
+  }
+}
+
+tasks.register("validateSchemes") {
+  description = "Validates generated color schemes against src/main/schema/color-scheme.xsd"
+
+  val schemaFile = file("src/main/schema/color-scheme.xsd")
+  val schemes = fileTree("src/main/resources/themes") { include("*.xml") }
+  val projectRoot = projectDir
+  inputs.file(schemaFile)
+  inputs.files(schemes)
+
+  doLast {
+    val schema = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI).newSchema(schemaFile)
+    val errors = mutableListOf<String>()
+    schemes.files.sorted().forEach { scheme ->
+      schema.newValidator().apply {
+        errorHandler = object : ErrorHandler {
+          override fun warning(e: SAXParseException) = Unit
+          override fun error(e: SAXParseException) {
+            errors += "${scheme.relativeTo(projectRoot)}:${e.lineNumber}:${e.columnNumber}: ${e.message}"
+          }
+          override fun fatalError(e: SAXParseException) = throw e
+        }
+      }.validate(StreamSource(scheme))
+    }
+
+    if (errors.isNotEmpty()) {
+      throw GradleException("Color schemes don't match ${schemaFile.relativeTo(projectRoot)}:\n" + errors.joinToString("\n"))
     }
   }
 }

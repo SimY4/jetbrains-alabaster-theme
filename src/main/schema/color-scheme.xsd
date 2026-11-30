@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="scheme">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="metaInfo" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="property" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:simpleContent>
+                    <xs:extension base="xs:string">
+                      <xs:attribute name="name" type="key" use="required"/>
+                    </xs:extension>
+                  </xs:simpleContent>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="colors">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="option" minOccurs="0" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:attribute name="name" type="key" use="required"/>
+                  <!-- An empty value unsets the parent scheme's color. -->
+                  <xs:attribute name="value" type="optionalColor" use="required"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+          <xs:unique name="uniqueColor">
+            <xs:selector xpath="option"/>
+            <xs:field xpath="@name"/>
+          </xs:unique>
+        </xs:element>
+        <xs:element name="attributes">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="option" type="textAttributes" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+          </xs:complexType>
+          <xs:unique name="uniqueAttributes">
+            <xs:selector xpath="option"/>
+            <xs:field xpath="@name"/>
+          </xs:unique>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="name" type="xs:string" use="required"/>
+      <xs:attribute name="version" type="xs:positiveInteger" use="required"/>
+      <xs:attribute name="parent_scheme" use="required">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:enumeration value="Default"/>
+            <xs:enumeration value="Darcula"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:attribute>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- Either inherits from another key via baseAttributes, or wraps its own properties in <value>. -->
+  <xs:complexType name="textAttributes">
+    <xs:sequence>
+      <xs:element name="value" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="option" type="textAttribute" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+        <xs:unique name="uniqueTextAttribute">
+          <xs:selector xpath="option"/>
+          <xs:field xpath="@name"/>
+        </xs:unique>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="name" type="key" use="required"/>
+    <xs:attribute name="baseAttributes" type="key"/>
+  </xs:complexType>
+
+  <xs:complexType name="textAttribute">
+    <xs:attribute name="name" use="required">
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="FOREGROUND"/>
+          <xs:enumeration value="BACKGROUND"/>
+          <xs:enumeration value="EFFECT_COLOR"/>
+          <xs:enumeration value="EFFECT_TYPE"/>
+          <xs:enumeration value="ERROR_STRIPE_COLOR"/>
+          <xs:enumeration value="FONT_TYPE"/>
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:attribute>
+    <xs:attribute name="value" type="color" use="required"/>
+  </xs:complexType>
+
+  <xs:simpleType name="key">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="\S(.*\S)?"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="color">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[0-9A-Fa-f]{1,6}|[0-9A-Fa-f]{8}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="optionalColor">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="([0-9A-Fa-f]{1,6}|[0-9A-Fa-f]{8})?"/>
+    </xs:restriction>
+  </xs:simpleType>
+</xs:schema>
