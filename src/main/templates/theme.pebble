@@ -5,12 +5,16 @@
 {% set bg = ["bg"] contains variant %}
 {% set light = ["", "bg", "mono"] contains variant %}
 {% set mono = ["mono", "mono-dark"] contains variant %}
+{# BG and Dark follow tonsky's Zed Alabaster 1.0 palette (Alabaster Light and Alabaster Dark) #}
+{% set dark = variant == "dark" %}
 {# ----- #}
 {% set background = light ? "EEEEEE" : "2E2E2E" %}
 {% set foreground = light ? "000000" : "FFFFFF" %}
 {% set hoveredBackground = light ? "F3F3F3" : "565B5C"  %}
-{% set searchMatchBackground = light ? "FFBC5D" : "00BFFF" %}
-{% set selectionBackground = light ? "B4D8FD" : "293334" %}
+{% set searchMatchBackground = bg ? "FFB846" : dark ? "00C3FF" : light ? "FFBC5D" : "00BFFF" %}
+{% set selectionBackground = bg ? "B8E1FF" : dark ? "203749" : light ? "B4D8FD" : "293334" %}
+{% set errorBackground = bg ? "FFE2DC" : dark ? "2E1C1E" : light ? "FFE0E0" : "2B1D1E" %}
+{% set errorBorder = bg ? "DD3F2E" : dark ? "FF5059" : light ? "AA3731" : "CC3333" %}
 {% set selectionInactiveBackground = light ? "E0E0E0" : "18232D" %}
 {# ----- #}
 {
@@ -46,8 +50,8 @@
     "Editor": {
       "background": "#{{ primary_background }}",
       "ToolTip": {
-        "errorBackground": "#{{ light ? "FFE0E0" : "2B1D1E" }}",
-        "errorBorder": "#{{ light ? "AA3731" : "CC3333" }}"
+        "errorBackground": "#{{ errorBackground }}",
+        "errorBorder": "#{{ errorBorder }}"
       }
     },
     "SearchMatch": {

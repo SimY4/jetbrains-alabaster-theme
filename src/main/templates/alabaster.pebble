@@ -4,12 +4,15 @@
 {% set bg = ["bg"] contains variant %}
 {% set light = ["", "bg", "mono"] contains variant %}
 {% set mono = ["mono", "mono-dark"] contains variant %}
+{# BG and Dark follow tonsky's Zed Alabaster 1.0 palette (Alabaster Light and Alabaster Dark) #}
+{% set dark = variant == "dark" %}
 {# ----- #}
-{% set caret = light ? "43BEF4" : "00BFFF" %}
+{% set caret = bg ? "1494E4" : dark ? "00C3FF" : light ? "43BEF4" : "00BFFF" %}
 {% set inlay_background = "99999922" %}
-{% set punctuation = light ? "A0A0A0" : "73808C" %}
-{% set search = light ? "FFBC5D" : "00BFFF" %}
-{% set selection = light ? "B4D8FD" : "293334" %}
+{% set hint_background = bg ? "00000008" : dark ? "181C21" : inlay_background %}
+{% set punctuation = dark ? "506070" : light ? "A0A0A0" : "73808C" %}
+{% set search = bg ? "FFB846" : dark ? "00C3FF" : light ? "FFBC5D" : "00BFFF" %}
+{% set selection = bg ? "B8E1FF" : dark ? "203749" : light ? "B4D8FD" : "293334" %}
 {% set text = variant == "mono-dark" ? "999999" : (light ? "000000" : "CECECE") %}
 {# ----- #}
 <scheme name="Alabaster{{ name_suffix }}" version="142" parent_scheme="{{ light ? "Default" : "Darcula" }}">
@@ -18,11 +21,17 @@
     <property name="ideVersion">2022.3.1.0.0</property>
   </metaInfo>
   <colors>
+{% if bg or dark %}
+    <option name="ADDED_LINES_COLOR" value="{{ bg ? "4D9527" : "85CD79" }}"/>
+{% endif %}
     <option name="CARET_COLOR" value="{{ caret }}"/>
-    <option name="CARET_ROW_COLOR" value=""/>
+    <option name="CARET_ROW_COLOR" value="{{ bg ? "F0F0F1" : dark ? "181C21" : "" }}"/>
     <option name="CONSOLE_BACKGROUND_KEY" value="{{ primary_background }}"/>
-    <option name="DOC_COMMENT_GUIDE" value="{{ mono ? "999999" : bg ? "6D6607" : light ? "AA3731" : "DFDF8E" }}"/>
-    <option name="DOC_COMMENT_LINK" value="{{ bg ? "000000" : light ? "325CC0" : "71ADE7" }}"/>
+{% if bg or dark %}
+    <option name="DELETED_LINES_COLOR" value="{{ bg ? "DD3F2E" : "FF5059" }}"/>
+{% endif %}
+    <option name="DOC_COMMENT_GUIDE" value="{{ mono ? "999999" : bg ? "6E6600" : dark ? "FFEE6C" : light ? "AA3731" : "DFDF8E" }}"/>
+    <option name="DOC_COMMENT_LINK" value="{{ bg ? "000000" : dark ? "5DAFEC" : light ? "325CC0" : "71ADE7" }}"/>
     <option name="FOLDED_TEXT_BORDER_COLOR" value=""/>
     <option name="GUTTER_BACKGROUND" value="{{ primary_background }}"/>
     <option name="HTML_TAG_TREE_LEVEL0" value="{{ primary_background }}" />
@@ -32,8 +41,14 @@
     <option name="HTML_TAG_TREE_LEVEL4" value="{{ primary_background }}" />
     <option name="HTML_TAG_TREE_LEVEL5" value="{{ primary_background }}" />
     <option name="INDENT_GUIDE" value="{{ inlay_background }}" />
-    <option name="LINE_NUMBER_ON_CARET_ROW_COLOR" value="{{ light ? "0" : "FFFFFF" }}"/>
+{% if bg or dark %}
+    <option name="LINE_NUMBERS_COLOR" value="{{ punctuation }}"/>
+{% endif %}
+    <option name="LINE_NUMBER_ON_CARET_ROW_COLOR" value="{{ dark ? text : light ? "0" : "FFFFFF" }}"/>
     <option name="MATCHED_BRACES_INDENT_GUIDE_COLOR" value="{{ selection }}" />
+{% if bg or dark %}
+    <option name="MODIFIED_LINES_COLOR" value="{{ bg ? "A47501" : "D8B441" }}"/>
+{% endif %}
     <option name="READONLY_BACKGROUND" value="{{ primary_background }}" />
     <option name="READONLY_FRAGMENT_BACKGROUND" value="{{ primary_background }}" />
     <option name="SELECTED_INDENT_GUIDE" value="{{ inlay_background }}" />
@@ -59,14 +74,21 @@
       <value>
 {% block "error" %}
     {% if bg %}
-        <option name="FOREGROUND" value="CC3333" />
-        <option name="BACKGROUND" value="FFE0E0" />
+        <option name="FOREGROUND" value="DD3F2E" />
+        <option name="BACKGROUND" value="FFE2DC" />
+        <option name="EFFECT_COLOR" value="DD3F2E" />
+        <option name="ERROR_STRIPE_COLOR" value="DD3F2E" />
+    {% elseif dark %}
+        <option name="FOREGROUND" value="FF5059" />
+        <option name="BACKGROUND" value="2E1C1E" />
+        <option name="EFFECT_COLOR" value="FF5059" />
+        <option name="ERROR_STRIPE_COLOR" value="FF5059" />
     {% else %}
         <option name="FOREGROUND" value="{{ light ? "AA3731" : "CC3333" }}" />
         <option name="BACKGROUND" value="{{ light ? "FFE0E0" : "2B1D1E" }}" />
-    {% endif %}
         <option name="EFFECT_COLOR" value="FF0000" />
         <option name="ERROR_STRIPE_COLOR" value="CC3333" />
+    {% endif %}
         <option name="EFFECT_TYPE" value="2" />
 {% endblock %}
       </value>
@@ -250,6 +272,10 @@
 {% block "constant" %}
     {% if mono %}
         <option name="{{ light ? "BACKGROUND" : "FOREGROUND" }}" value="EEEEEE" />
+    {% elseif bg %}
+        <option name="FOREGROUND" value="9538BB" />
+    {% elseif dark %}
+        <option name="FOREGROUND" value="D787CD" />
     {% else %}
         <option name="FOREGROUND" value="{{ light ? "8A3EB5" : "CC8BC9" }}" />
     {% endif %}
@@ -339,8 +365,10 @@
         <option name="FOREGROUND" value="999999" />
         <option name="BACKGROUND" value="333333" />
     {% elseif bg %}
-        <option name="FOREGROUND" value="6D6607" />
-        <option name="BACKGROUND" value="FFFABC" />
+        <option name="FOREGROUND" value="6E6600" />
+        <option name="BACKGROUND" value="FFFAB4" />
+    {% elseif dark %}
+        <option name="FOREGROUND" value="FFEE6C" />
     {% else %}
         <option name="FOREGROUND" value="{{ light ? "AA3731" : "DFDF8E" }}" />
     {% endif %}
@@ -387,7 +415,9 @@
     {% if mono %}
         <option name="BACKGROUND" value="{{ light ? "EEEEEE" : "333333" }}" />
     {% elseif bg %}
-        <option name="BACKGROUND" value="FFFABC" />
+        <option name="BACKGROUND" value="FFFAB4" />
+    {% elseif dark %}
+        <option name="FOREGROUND" value="5DAFEC" />
     {% else %}
         <option name="FOREGROUND" value="{{ light ? "325CC0" : "71ADE7" }}" />
     {% endif %}
@@ -428,8 +458,10 @@
         <option name="FOREGROUND" value="EEEEEE" />
         <option name="BACKGROUND" value="333333" />
     {% elseif bg %}
-        <option name="FOREGROUND" value="195B7C" />
-        <option name="BACKGROUND" value="DBF1FF" />
+        <option name="FOREGROUND" value="005D7F" />
+        <option name="BACKGROUND" value="D6F2FF" />
+    {% elseif dark %}
+        <option name="FOREGROUND" value="5DAFEC" />
     {% else %}
         <option name="FOREGROUND" value="{{ light ? "325CC0" : "71ADE7" }}" />
     {% endif %}
@@ -462,7 +494,9 @@
     {% if mono %}
         <option name="BACKGROUND" value="{{ light ? "D9D9D9" : "FFFFFF20" }}" />
     {% elseif bg %}
-        <option name="BACKGROUND" value="DBECB6" />
+        <option name="BACKGROUND" value="D7EDB0" />
+    {% elseif dark %}
+        <option name="BACKGROUND" value="203028" />
     {% elseif light %}
         <option name="FOREGROUND" value="777777" />
     {% else %}
@@ -542,8 +576,10 @@
     {% if mono %}
         <option name="{{ light ? "BACKGROUND" : "FOREGROUND" }}" value="EEEEEE" />
     {% elseif bg %}
-        <option name="FOREGROUND" value="3c5c00" />
-        <option name="BACKGROUND" value="eefbd9" />
+        <option name="FOREGROUND" value="315D00" />
+        <option name="BACKGROUND" value="EBFCD6" />
+    {% elseif dark %}
+        <option name="FOREGROUND" value="85CD79" />
     {% else %}
         <option name="FOREGROUND" value="{{ light ? "448C27" : "95CB82" }}" />
     {% endif %}
@@ -799,7 +835,7 @@
     <option name="INLAY_DEFAULT">
       <value>
         <option name="FOREGROUND" value="{{ punctuation }}" />
-        <option name="BACKGROUND" value="{{ inlay_background }}" />
+        <option name="BACKGROUND" value="{{ hint_background }}" />
       </value>
     </option>
     <option name="INLAY_TEXT_WITHOUT_BACKGROUND">
@@ -810,7 +846,7 @@
     <option name="INLINE_PARAMETER_HINT">
       <value>
         <option name="FOREGROUND" value="{{ punctuation }}" />
-        <option name="BACKGROUND" value="{{ inlay_background }}" />
+        <option name="BACKGROUND" value="{{ hint_background }}" />
       </value>
     </option>
     <option name="INLINE_PARAMETER_HINT_CURRENT">
@@ -821,7 +857,7 @@
     <option name="INLINE_PARAMETER_HINT_HIGHLIGHTED">
       <value>
         <option name="FOREGROUND" value="{{ punctuation }}" />
-        <option name="BACKGROUND" value="{{ inlay_background }}" />
+        <option name="BACKGROUND" value="{{ hint_background }}" />
         <option name="EFFECT_COLOR" value="{{ search }}" />
         <option name="EFFECT_TYPE" value="2" />
       </value>

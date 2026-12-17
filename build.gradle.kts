@@ -82,7 +82,7 @@ tasks.register("generate") {
         "" -> "F7F7F7"
         "bg", "mono" -> "FFFFFF"
         "mono-dark" -> "111111"
-        "dark" -> "0E1415"
+        "dark" -> "0F1215"
         else -> throw IllegalArgumentException("Unknown variant: $variant")
       }
 
