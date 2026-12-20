@@ -1,5 +1,6 @@
 import io.pebbletemplates.pebble.PebbleEngine
 import io.pebbletemplates.pebble.loader.FileLoader
+import org.jetbrains.intellij.platform.gradle.IntelliJPlatformType
 import org.jetbrains.intellij.platform.gradle.TestFrameworkType
 import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 import org.xml.sax.ErrorHandler
@@ -39,6 +40,7 @@ val rustPluginClassifier = run {
 }
 
 // Marketplace plugins are built for one IDE branch, so each supported platform version needs its own set.
+// Keep entries oldest first: plugin verification relies on that order.
 val platformPlugins = mapOf(
   "2025.2.6.2" to listOf(
     "com.cursiveclojure.cursive:2025.2-252",
@@ -92,6 +94,8 @@ intellijPlatform {
   pluginVerification {
     ides {
       current()
+      // Releases are built against the oldest platform, so also check that binary on every newer one.
+      platformPlugins.keys.dropWhile { it != platformVersion }.drop(1).forEach { create(IntelliJPlatformType.IntellijIdea, it) }
     }
   }
 }
