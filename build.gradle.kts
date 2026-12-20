@@ -1,6 +1,7 @@
 import io.pebbletemplates.pebble.PebbleEngine
 import io.pebbletemplates.pebble.loader.FileLoader
 import org.jetbrains.intellij.platform.gradle.TestFrameworkType
+import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 import org.xml.sax.ErrorHandler
 import org.xml.sax.SAXParseException
 import javax.xml.XMLConstants
@@ -68,6 +69,14 @@ dependencies {
         ?: throw GradleException("No plugin versions for platformVersion=$platformVersion. Known versions: ${platformPlugins.keys}")
     )
     testFramework(TestFrameworkType.Platform)
+  }
+}
+
+kotlin {
+  compilerOptions {
+    // The IDE supplies the Kotlin stdlib at runtime (kotlin.stdlib.default.dependency=false), so don't
+    // call stdlib APIs newer than what older supported IDEs bundle, whatever compiler version builds this.
+    apiVersion = KotlinVersion.KOTLIN_2_1
   }
 }
 
