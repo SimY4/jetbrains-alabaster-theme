@@ -39,37 +39,58 @@ val rustPluginClassifier = run {
   }
 }
 
-// Marketplace plugins are built for one IDE branch, so each supported platform version needs its own set.
+class PlatformPlugins(val bundled: List<String>, val marketplace: List<String>)
+
+val commonBundledPlugins = listOf("com.intellij.java", "org.jetbrains.kotlin", "org.jetbrains.plugins.yaml")
+
+// Marketplace plugins are built for one IDE branch, and some plugins changed id or moved between bundled and
+// Marketplace over time, so each supported platform version needs its own set.
 // Keep entries oldest first: plugin verification relies on that order.
-val platformPlugins = mapOf(
-  "2025.2.6.2" to listOf(
-    "com.cursiveclojure.cursive:2025.2-252",
-    "com.jetbrains.rust:252.27397.133",
-    "JavaScript:252.27397.106",
-    "org.intellij.scala:2025.2.30",
-    "org.jetbrains.plugins.go:252.26830.24",
-    "PsiViewer:252.23892.248",
-    "PythonCore:252.27397.103",
+val platforms = mapOf(
+  "2023.1.7" to PlatformPlugins(
+    bundled = commonBundledPlugins + "JavaScript",
+    marketplace = listOf(
+      "com.cursiveclojure.cursive:1.13.3-2023.1",
+      "org.rust.lang:0.4.200.5421-231",
+      "org.intellij.scala:2023.1.25",
+      "org.jetbrains.plugins.go:231.9392.1",
+      "PsiViewer:231-SNAPSHOT",
+      "Pythonid:231.9423.9",
+    ),
   ),
-  "2026.3.2" to listOf(
-    "com.cursiveclojure.cursive:2026.4.1-263",
-    "com.jetbrains.rust:263.9005.96-$rustPluginClassifier",
-    "JavaScript:263.9005.84",
-    "org.intellij.scala:2026.3.34",
-    "org.jetbrains.plugins.go:263.9005.22",
-    "PsiViewer:2026.3-EAP.6800.24",
-    "PythonCore:263.9005.84",
+  "2025.2.6.2" to PlatformPlugins(
+    bundled = commonBundledPlugins,
+    marketplace = listOf(
+      "com.cursiveclojure.cursive:2025.2-252",
+      "com.jetbrains.rust:252.27397.133",
+      "JavaScript:252.27397.106",
+      "org.intellij.scala:2025.2.30",
+      "org.jetbrains.plugins.go:252.26830.24",
+      "PsiViewer:252.23892.248",
+      "PythonCore:252.27397.103",
+    ),
+  ),
+  "2026.3.2" to PlatformPlugins(
+    bundled = commonBundledPlugins,
+    marketplace = listOf(
+      "com.cursiveclojure.cursive:2026.4.1-263",
+      "com.jetbrains.rust:263.9005.96-$rustPluginClassifier",
+      "JavaScript:263.9005.84",
+      "org.intellij.scala:2026.3.34",
+      "org.jetbrains.plugins.go:263.9005.22",
+      "PsiViewer:2026.3-EAP.6800.24",
+      "PythonCore:263.9005.84",
+    ),
   ),
 )
+val platform = platforms[platformVersion]
+  ?: throw GradleException("No plugin versions for platformVersion=$platformVersion. Known versions: ${platforms.keys}")
 
 dependencies {
   intellijPlatform {
     intellijIdea(platformVersion)
-    bundledPlugins("com.intellij.java", "org.jetbrains.kotlin", "org.jetbrains.plugins.yaml")
-    plugins(
-      platformPlugins[platformVersion]
-        ?: throw GradleException("No plugin versions for platformVersion=$platformVersion. Known versions: ${platformPlugins.keys}")
-    )
+    bundledPlugins(platform.bundled)
+    plugins(platform.marketplace)
     testFramework(TestFrameworkType.Platform)
   }
 }
@@ -94,8 +115,8 @@ intellijPlatform {
   pluginVerification {
     ides {
       current()
-      // Releases are built against the oldest platform, so also check that binary on every newer one.
-      platformPlugins.keys.dropWhile { it != platformVersion }.drop(1).forEach { create(IntelliJPlatformType.IntellijIdea, it) }
+      // A plugin built against one platform must also load on every newer one, so check this binary there too.
+      platforms.keys.dropWhile { it != platformVersion }.drop(1).forEach { create(IntelliJPlatformType.IntellijIdea, it) }
     }
   }
 }
