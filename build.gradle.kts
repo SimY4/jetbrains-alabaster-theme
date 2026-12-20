@@ -114,9 +114,12 @@ intellijPlatform {
 
   pluginVerification {
     ides {
-      current()
       // A plugin built against one platform must also load on every newer one, so check this binary there too.
-      platforms.keys.dropWhile { it != platformVersion }.drop(1).forEach { create(IntelliJPlatformType.IntellijIdea, it) }
+      // Plugin Verifier only supports IDEs from 2023.3 (233) on, so older platforms are compile-checked only.
+      platforms.keys
+        .dropWhile { it != platformVersion }
+        .filter { version -> version.split('.').let { (year, release) -> "${year.takeLast(2)}$release".toInt() } >= 233 }
+        .forEach { create(IntelliJPlatformType.IntellijIdea, it) }
     }
   }
 }
