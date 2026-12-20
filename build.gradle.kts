@@ -23,18 +23,49 @@ plugins {
   id("org.jetbrains.changelog")
 }
 
+// IntelliJ IDEA release to build and test against; override with -PplatformVersion=<version>.
+val platformVersion = providers.gradleProperty("platformVersion").get()
+
+// Since 263, the Rust plugin is published as separate builds for each OS and architecture.
+val rustPluginClassifier = run {
+  val os = System.getProperty("os.name").lowercase()
+  val arch = if (System.getProperty("os.arch") in setOf("aarch64", "arm64")) "arm64" else "x86_64"
+  when {
+    "mac" in os -> "mac-$arch"
+    "win" in os -> "windows-$arch"
+    else -> "linux-$arch"
+  }
+}
+
+// Marketplace plugins are built for one IDE branch, so each supported platform version needs its own set.
+val platformPlugins = mapOf(
+  "2025.2.6.2" to listOf(
+    "com.cursiveclojure.cursive:2025.2-252",
+    "com.jetbrains.rust:252.27397.133",
+    "JavaScript:252.27397.106",
+    "org.intellij.scala:2025.2.30",
+    "org.jetbrains.plugins.go:252.26830.24",
+    "PsiViewer:252.23892.248",
+    "PythonCore:252.27397.103",
+  ),
+  "2026.3.2" to listOf(
+    "com.cursiveclojure.cursive:2026.4.1-263",
+    "com.jetbrains.rust:263.9005.96-$rustPluginClassifier",
+    "JavaScript:263.9005.84",
+    "org.intellij.scala:2026.3.34",
+    "org.jetbrains.plugins.go:263.9005.22",
+    "PsiViewer:2026.3-EAP.6800.24",
+    "PythonCore:263.9005.84",
+  ),
+)
+
 dependencies {
   intellijPlatform {
-    intellijIdea("2025.2.6.2")
+    intellijIdea(platformVersion)
     bundledPlugins("com.intellij.java", "org.jetbrains.kotlin", "org.jetbrains.plugins.yaml")
     plugins(
-      "com.cursiveclojure.cursive:2025.2-252",
-      "com.jetbrains.rust:252.27397.133",
-      "JavaScript:252.27397.106",
-      "org.intellij.scala:2025.2.30",
-      "org.jetbrains.plugins.go:252.26830.24",
-      "PsiViewer:252.23892.248",
-      "PythonCore:252.27397.103"
+      platformPlugins[platformVersion]
+        ?: throw GradleException("No plugin versions for platformVersion=$platformVersion. Known versions: ${platformPlugins.keys}")
     )
     testFramework(TestFrameworkType.Platform)
   }
@@ -46,6 +77,12 @@ intellijPlatform {
   pluginConfiguration {
     ideaVersion {
       sinceBuild = "231"
+    }
+  }
+
+  pluginVerification {
+    ides {
+      current()
     }
   }
 }

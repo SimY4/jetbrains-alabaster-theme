@@ -13,8 +13,16 @@ concurrency:
 
 jobs:
   build:
-    name: Build
+    name: Build (IDEA ${{ matrix.platformVersion }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        platformVersion:
+          - 2025.2.6.2
+          - 2026.3.2
+    env:
+      ORG_GRADLE_PROJECT_platformVersion: ${{ matrix.platformVersion }}
     steps:
       - name: Fetch Sources
         uses: actions/checkout@v7
@@ -31,7 +39,15 @@ jobs:
       - name: ⚙️ Build plugin
         run: ./gradlew buildPlugin
 
+      - name: 🧪 Run tests
+        run: ./gradlew check
+
+      - name: 🔍 Verify plugin
+        run: ./gradlew verifyPlugin
+
+      # archive: false names the artifact after the zip, so only the default (released) platform uploads it.
       - name: Upload JAR
+        if: ${{ matrix.platformVersion == '2025.2.6.2' }}
         uses: actions/upload-artifact@v7
         with:
           name: Alabaster.Theme
