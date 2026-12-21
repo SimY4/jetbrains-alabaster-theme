@@ -1,5 +1,5 @@
 [versions]
-pebble = "4.2.0"
+pebble = "4.2.1"
 
 [libraries]
 pebble = { module = "io.pebbletemplates:pebble", version.ref = "pebble" }
