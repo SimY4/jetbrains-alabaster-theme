@@ -4,6 +4,10 @@
 
 ## [Unreleased]
 
+## [0.4.6] - 2026-12-21
+
+- Fix KotlinAnnotator compatibility with 2026.3 version.
+
 ## [0.4.5] - 2026-11-30
 
 - feat: Mono Dark aligned with the original: dim base text, comments on dark background.
@@ -282,7 +286,8 @@ Additionally, fixed Kotlin name arguments highlighting.
 
 - Initial port of Alabaster Themes by Tonsky from [Alabaster Color Scheme](https://github.com/tonsky/intellij-alabaster)
 
-[Unreleased]: https://github.com/SimY4/jetbrains-alabaster-theme/compare/v0.4.5...HEAD
+[Unreleased]: https://github.com/SimY4/jetbrains-alabaster-theme/compare/v0.4.6...HEAD
+[0.4.6]: https://github.com/SimY4/jetbrains-alabaster-theme/compare/v0.4.5...v0.4.6
 [0.4.5]: https://github.com/SimY4/jetbrains-alabaster-theme/compare/v0.4.4...v0.4.5
 [0.4.4]: https://github.com/SimY4/jetbrains-alabaster-theme/compare/v0.4.3...v0.4.4
 [0.4.3]: https://github.com/SimY4/jetbrains-alabaster-theme/compare/v0.4.2...v0.4.3
