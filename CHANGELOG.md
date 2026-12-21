@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+## [0.4.7] - 2026-12-21
+
+- annotators support for IDEA 2023.1–2024.1 restored
+- correct declaration of Python plugin dependency for annotators.
+- correct declaration of rust plugin dependency for IDEA 2023.1-2023.3.
+
 ## [0.4.6] - 2026-12-21
 
 - Fix KotlinAnnotator compatibility with 2026.3 version.
@@ -286,7 +292,8 @@ Additionally, fixed Kotlin name arguments highlighting.
 
 - Initial port of Alabaster Themes by Tonsky from [Alabaster Color Scheme](https://github.com/tonsky/intellij-alabaster)
 
-[Unreleased]: https://github.com/SimY4/jetbrains-alabaster-theme/compare/v0.4.6...HEAD
+[Unreleased]: https://github.com/SimY4/jetbrains-alabaster-theme/compare/v0.4.7...HEAD
+[0.4.7]: https://github.com/SimY4/jetbrains-alabaster-theme/compare/v0.4.6...v0.4.7
 [0.4.6]: https://github.com/SimY4/jetbrains-alabaster-theme/compare/v0.4.5...v0.4.6
 [0.4.5]: https://github.com/SimY4/jetbrains-alabaster-theme/compare/v0.4.4...v0.4.5
 [0.4.4]: https://github.com/SimY4/jetbrains-alabaster-theme/compare/v0.4.3...v0.4.4
