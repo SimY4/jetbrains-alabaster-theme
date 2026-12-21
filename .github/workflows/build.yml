@@ -52,9 +52,10 @@ jobs:
       - name: 🔍 Verify plugin
         run: ./gradlew verifyPlugin
 
-      # archive: false names the artifact after the zip, so only the default (released) platform uploads it.
+      # archive: false names the artifact after the zip, so only one entry can upload it: the release platform,
+      # which must match ORG_GRADLE_PROJECT_platformVersion in release.yml.
       - name: Upload JAR
-        if: ${{ matrix.platformVersion == '2025.2.6.2' }}
+        if: ${{ matrix.platformVersion == '2023.1.7' }}
         uses: actions/upload-artifact@v7
         with:
           name: Alabaster.Theme
