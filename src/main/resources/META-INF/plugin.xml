@@ -28,8 +28,11 @@
     <depends optional="true" config-file="with-java.xml">com.intellij.java</depends>
     <depends optional="true" config-file="with-javascript.xml">JavaScript</depends>
     <depends optional="true" config-file="with-kotlin.xml">org.jetbrains.kotlin</depends>
-    <depends optional="true" config-file="with-python.xml">PythonCore</depends>
+    <!-- A module id rather than PythonCore: on older IntelliJ IDEA Ultimate (2023.1) Python comes as Pythonid without PythonCore. -->
+    <depends optional="true" config-file="with-python.xml">com.intellij.modules.python</depends>
     <depends optional="true" config-file="with-rust.xml">com.jetbrains.rust</depends>
+    <!-- The Rust plugin before com.jetbrains.rust replaced it (up to 2023.3); the two can't be installed together. -->
+    <depends optional="true" config-file="with-rust-legacy.xml">org.rust.lang</depends>
     <depends optional="true" config-file="with-scala.xml">org.intellij.scala</depends>
     <depends optional="true" config-file="with-yaml.xml">org.jetbrains.plugins.yaml</depends>
 

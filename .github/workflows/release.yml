@@ -10,6 +10,10 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+    env:
+      # Build releases against the since-build baseline (231), so the plugin uses only APIs and bytecode
+      # (Java 17) that the oldest supported IDE has. Keep it in sync with the upload entry in build.yml.
+      ORG_GRADLE_PROJECT_platformVersion: 2023.1.7
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v7
